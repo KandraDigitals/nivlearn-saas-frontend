@@ -113,7 +113,7 @@ export default function NavbarClient({ categories = [] }: NavbarClientProps) {
         <>
             <nav ref={navRef} className="relative w-full z-40 bg-surface border-b border-border-muted/60">
                 <div className="section-container">
-                    <div className="flex items-center justify-between h-16 py-3">
+                    <div className="flex items-center justify-between gap-2 h-16 py-3">
                         {/* Mobile In-Navbar Active Search Field */}
                         {isMobileSearchOpen ? (
                             <div className="flex lg:hidden items-center gap-2 w-full animate-in fade-in duration-150">
@@ -135,9 +135,9 @@ export default function NavbarClient({ categories = [] }: NavbarClientProps) {
                             /* Standard Navbar Content */
                             <>
                                 {/* Left: Brand + Course Button + Search */}
-                                <div className="flex items-center gap-6 flex-1 min-w-0">
+                                <div className="flex items-center gap-6 lg:flex-1 min-w-0 shrink-0 lg:shrink">
                                     <Link href="/" className="flex-shrink-0" onClick={() => setActiveMenu(null)}>
-                                        <BrandLogo className="h-7 md:h-9" preload />
+                                        <BrandLogo className="h-6 sm:h-7 md:h-9" preload />
                                     </Link>
 
                                     <div className="hidden lg:flex items-center gap-3">
@@ -215,15 +215,16 @@ export default function NavbarClient({ categories = [] }: NavbarClientProps) {
                                     </Link>
                                 </div>
 
-                                {/* Mobile Icons: Search Icon + Hamburger Menu */}
-                                <div className="flex lg:hidden items-center gap-1">
+                                {/* Mobile Icons: Login + Search Icon + Hamburger Menu */}
+                                <div className="flex lg:hidden items-center gap-1 shrink-0">
                                     <Link
                                         href="https://learn.nivlearn.com/"
-                                        target='_blank'
+                                        target="_blank"
+                                        rel="noopener noreferrer"
                                         onClick={() => setActiveMenu(null)}
-                                        className={buttonClass('outline', 'sm', 'font-montserrat')}
+                                        className={buttonClass('outline', 'sm', 'font-montserrat px-2.5 sm:px-3.5 text-[11px] sm:text-xs whitespace-nowrap shrink-0')}
                                     >
-                                        Login / Register
+                                        Login<span className="hidden min-[400px]:inline"> / Register</span>
                                     </Link>
                                     <button
                                         type="button"
@@ -232,7 +233,7 @@ export default function NavbarClient({ categories = [] }: NavbarClientProps) {
                                             setIsMobileSearchOpen(true);
                                         }}
                                         aria-label="Search courses"
-                                        className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-prime-dark hover:bg-sec-prime active:scale-95 transition-all touch-manipulation cursor-pointer"
+                                        className="p-2 min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] flex items-center justify-center rounded-lg text-prime-dark hover:bg-sec-prime active:scale-95 transition-transform touch-manipulation cursor-pointer"
                                     >
                                         <Search size={20} />
                                     </button>
@@ -244,7 +245,7 @@ export default function NavbarClient({ categories = [] }: NavbarClientProps) {
                                             setIsMobileOpen(true);
                                         }}
                                         aria-label="Open menu"
-                                        className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-prime-dark hover:bg-sec-prime active:scale-95 transition-transform touch-manipulation cursor-pointer"
+                                        className="p-2 min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] flex items-center justify-center rounded-lg text-prime-dark hover:bg-sec-prime active:scale-95 transition-transform touch-manipulation cursor-pointer"
                                     >
                                         <Menu size={22} />
                                     </button>
