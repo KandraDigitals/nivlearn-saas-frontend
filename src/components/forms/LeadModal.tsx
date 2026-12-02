@@ -168,7 +168,7 @@ export default function LeadModal({ courses }: LeadModalProps = {}) {
                             <div>
                                 <div className="mb-3">
                                     <Image
-                                        src="/logo.svg"
+                                        src="/logo.png"
                                         alt="NivLearn"
                                         width={130}
                                         height={32}
@@ -267,96 +267,96 @@ export default function LeadModal({ courses }: LeadModalProps = {}) {
                         {/* Right Section: Form Column */}
                         <div className="w-full md:w-[58%] p-5 sm:p-6 overflow-y-auto max-h-[88vh] flex flex-col">
                             <div className="w-full my-auto">
-                            {/* Mobile Header (Shown on small screens only) */}
-                            <div className="flex md:hidden flex-col items-center w-full pb-3 mb-3 border-b border-border-muted/50 text-center">
-                                <Image
-                                    src="/logo.svg"
-                                    alt="NivLearn"
-                                    width={120}
-                                    height={28}
-                                    priority
-                                    className="object-contain h-6 w-auto mb-2"
-                                />
-                                <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border mb-1.5 ${badge.color}`}>
-                                    <badge.icon className="w-3 h-3" />
-                                    <span>{badge.text}</span>
-                                </span>
-                                <h3 className="text-sm sm:text-base font-bold text-prime-dark tracking-tight">
-                                    {displayHeadline}
-                                </h3>
-                                {courseSubtitle && (
-                                    <p className="text-[11px] font-semibold text-prime mt-0.5 line-clamp-1">
-                                        {courseSubtitle}
+                                {/* Mobile Header (Shown on small screens only) */}
+                                <div className="flex md:hidden flex-col items-center w-full pb-3 mb-3 border-b border-border-muted/50 text-center">
+                                    <Image
+                                        src="/logo.png"
+                                        alt="NivLearn"
+                                        width={120}
+                                        height={28}
+                                        priority
+                                        className="object-contain h-6 w-auto mb-2"
+                                    />
+                                    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border mb-1.5 ${badge.color}`}>
+                                        <badge.icon className="w-3 h-3" />
+                                        <span>{badge.text}</span>
+                                    </span>
+                                    <h3 className="text-sm sm:text-base font-bold text-prime-dark tracking-tight">
+                                        {displayHeadline}
+                                    </h3>
+                                    {courseSubtitle && (
+                                        <p className="text-[11px] font-semibold text-prime mt-0.5 line-clamp-1">
+                                            {courseSubtitle}
+                                        </p>
+                                    )}
+                                </div>
+
+                                {/* Desktop Form Header: Minimal and non-redundant */}
+                                <div className="hidden md:block mb-3">
+                                    <h3 className="text-base font-bold text-prime-dark tracking-tight">
+                                        {isCorporate ? 'Request Team Training Proposal' : isCurriculum ? 'Download Curriculum' : 'Enter Your Details'}
+                                    </h3>
+                                    <p className="text-xs text-text-muted mt-0.5">
+                                        {isCorporate
+                                            ? 'Our enterprise team will prepare a custom proposal and volume quote.'
+                                            : isCurriculum
+                                                ? 'We will share the full curriculum PDF directly with you.'
+                                                : 'A learning advisor will connect with you within 15 minutes.'}
                                     </p>
-                                )}
-                            </div>
+                                </div>
 
-                            {/* Desktop Form Header: Minimal and non-redundant */}
-                            <div className="hidden md:block mb-3">
-                                <h3 className="text-base font-bold text-prime-dark tracking-tight">
-                                    {isCorporate ? 'Request Team Training Proposal' : isCurriculum ? 'Download Curriculum' : 'Enter Your Details'}
-                                </h3>
-                                <p className="text-xs text-text-muted mt-0.5">
-                                    {isCorporate
-                                        ? 'Our enterprise team will prepare a custom proposal and volume quote.'
-                                        : isCurriculum
-                                            ? 'We will share the full curriculum PDF directly with you.'
-                                            : 'A learning advisor will connect with you within 15 minutes.'}
-                                </p>
-                            </div>
-
-                            <LeadForm
-                                layout="compact"
-                                formTitle={null}
-                                formDescription={null}
-                                courses={effectiveCourses}
-                                config={{
-                                    budget: modalConfig.config?.budget ?? false,
-                                    participants: modalConfig.config?.participants ?? modalConfig.participants ?? false,
-                                    hearAbout: modalConfig.config?.hearAbout ?? false,
-                                    subject: modalConfig.config?.subject ?? false,
-                                    purpose: modalConfig.config?.purpose ?? false,
-                                    showCourse: isCoursePage ? false : (modalConfig.config?.showCourse ?? true),
-                                    showMessage: modalConfig.config?.showMessage ?? true,
-                                    company: modalConfig.config?.company ?? (isCorporate ? true : false),
-                                    designation: modalConfig.config?.designation ?? (isCorporate ? true : false),
-                                    isReferral: modalConfig.config?.isReferral ?? false,
-                                }}
-                                defaultValues={{
-                                    leadSource: modalConfig.defaultValues?.leadSource ?? modalConfig.source ?? 'cta-popup-form',
-                                    ...modalConfig.defaultValues,
-                                    ...(resolvedCourseSlug ? { courseSlug: resolvedCourseSlug } : {}),
-                                }}
-                                extraFields={modalConfig.extraFields}
-                                submitButtonText={
-                                    modalConfig.submitButtonText ||
-                                    (isCorporate ? 'Request Corporate Proposal' : isCurriculum ? 'Download Syllabus PDF' : 'Request Free Callback')
-                                }
-                                onSuccess={() => {
-                                    setIsSuccess(true);
-                                    try {
-                                        localStorage.setItem('nivlearn_lead_submitted', 'true');
-                                        sessionStorage.setItem('nivlearn_site_popup_dismissed', 'true');
-                                    } catch {}
-                                    if (modalConfig.downloadUrl && typeof window !== 'undefined') {
+                                <LeadForm
+                                    layout="compact"
+                                    formTitle={null}
+                                    formDescription={null}
+                                    courses={effectiveCourses}
+                                    config={{
+                                        budget: modalConfig.config?.budget ?? false,
+                                        participants: modalConfig.config?.participants ?? modalConfig.participants ?? false,
+                                        hearAbout: modalConfig.config?.hearAbout ?? false,
+                                        subject: modalConfig.config?.subject ?? false,
+                                        purpose: modalConfig.config?.purpose ?? false,
+                                        showCourse: isCoursePage ? false : (modalConfig.config?.showCourse ?? true),
+                                        showMessage: modalConfig.config?.showMessage ?? true,
+                                        company: modalConfig.config?.company ?? (isCorporate ? true : false),
+                                        designation: modalConfig.config?.designation ?? (isCorporate ? true : false),
+                                        isReferral: modalConfig.config?.isReferral ?? false,
+                                    }}
+                                    defaultValues={{
+                                        leadSource: modalConfig.defaultValues?.leadSource ?? modalConfig.source ?? 'cta-popup-form',
+                                        ...modalConfig.defaultValues,
+                                        ...(resolvedCourseSlug ? { courseSlug: resolvedCourseSlug } : {}),
+                                    }}
+                                    extraFields={modalConfig.extraFields}
+                                    submitButtonText={
+                                        modalConfig.submitButtonText ||
+                                        (isCorporate ? 'Request Corporate Proposal' : isCurriculum ? 'Download Syllabus PDF' : 'Request Free Callback')
+                                    }
+                                    onSuccess={() => {
+                                        setIsSuccess(true);
                                         try {
-                                            const link = document.createElement('a');
-                                            link.href = modalConfig.downloadUrl;
-                                            link.target = '_blank';
-                                            link.rel = 'noopener noreferrer';
-                                            link.download = '';
-                                            document.body.appendChild(link);
-                                            link.click();
-                                            document.body.removeChild(link);
-                                        } catch (err) {
-                                            console.warn('[LeadModal] Automatic download trigger failed:', err);
+                                            localStorage.setItem('nivlearn_lead_submitted', 'true');
+                                            sessionStorage.setItem('nivlearn_site_popup_dismissed', 'true');
+                                        } catch { }
+                                        if (modalConfig.downloadUrl && typeof window !== 'undefined') {
+                                            try {
+                                                const link = document.createElement('a');
+                                                link.href = modalConfig.downloadUrl;
+                                                link.target = '_blank';
+                                                link.rel = 'noopener noreferrer';
+                                                link.download = '';
+                                                document.body.appendChild(link);
+                                                link.click();
+                                                document.body.removeChild(link);
+                                            } catch (err) {
+                                                console.warn('[LeadModal] Automatic download trigger failed:', err);
+                                            }
                                         }
-                                    }
-                                    if (modalConfig.onSuccess) {
-                                        modalConfig.onSuccess();
-                                    }
-                                }}
-                            />
+                                        if (modalConfig.onSuccess) {
+                                            modalConfig.onSuccess();
+                                        }
+                                    }}
+                                />
                             </div>
                         </div>
                     </div>

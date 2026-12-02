@@ -22,22 +22,36 @@ const NAV_GROUPS = [
 ];
 
 export default function MobileMenu({ isOpen, onClose, categories }: MobileMenuProps) {
+  const [entered, setEntered] = useState(false);
   const [isCoursesOpen, setIsCoursesOpen] = useState(true);
   const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
   const [coursesByCat, setCoursesByCat] = useState<Record<string, Category['courses']>>({});
   const [loadingCategory, setLoadingCategory] = useState<string | null>(null);
 
-  // Lock body scroll when drawer is open
+  // Trigger slide-in transition on the very next frame after first mount
   useEffect(() => {
-    if (!isOpen) return;
+    const raf = requestAnimationFrame(() => {
+      setEntered(true);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  const visible = isOpen && entered;
+
+  // Lock body scroll after the slide-in frame starts so relayout never delays the tap response
+  useEffect(() => {
+    if (!visible) return;
 
     const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const raf = requestAnimationFrame(() => {
+      document.body.style.overflow = 'hidden';
+    });
 
     return () => {
+      cancelAnimationFrame(raf);
       document.body.style.overflow = originalOverflow;
     };
-  }, [isOpen]);
+  }, [visible]);
 
   const handleClose = () => {
     setExpandedCategory(null);
@@ -78,7 +92,7 @@ export default function MobileMenu({ isOpen, onClose, categories }: MobileMenuPr
   return (
     <div
       className={`fixed inset-0 z-50 lg:hidden ${
-        isOpen
+        visible
           ? 'visible pointer-events-auto'
           : 'invisible pointer-events-none transition-[visibility] duration-300'
       }`}
@@ -86,7 +100,7 @@ export default function MobileMenu({ isOpen, onClose, categories }: MobileMenuPr
       {/* Backdrop with smooth fade (no backdrop-blur to avoid mobile GPU stutter/thermal throttling) */}
       <div
         className={`fixed inset-0 bg-black/60 transition-opacity duration-300 ease-in-out ${
-          isOpen ? 'opacity-100' : 'opacity-0'
+          visible ? 'opacity-100' : 'opacity-0'
         }`}
         onClick={handleClose}
         aria-hidden="true"
@@ -95,7 +109,7 @@ export default function MobileMenu({ isOpen, onClose, categories }: MobileMenuPr
       {/* Drawer with smooth 3D hardware-accelerated slide-in from left */}
       <div
         className={`fixed inset-y-0 left-0 w-full max-w-[320px] sm:max-w-sm bg-white shadow-2xl flex flex-col z-10 transition-transform duration-300 ease-out transform-gpu will-change-transform ${
-          isOpen ? 'translate-x-0' : '-translate-x-full'
+          visible ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Header */}

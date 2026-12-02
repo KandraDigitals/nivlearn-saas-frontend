@@ -20,6 +20,7 @@ interface NavbarClientProps {
 export default function NavbarClient({ categories = [] }: NavbarClientProps) {
     const [activeMenu, setActiveMenu] = useState<'courses' | 'resources' | null>(null);
     const [isMobileOpen, setIsMobileOpen] = useState(false);
+    const [hasOpenedMobile, setHasOpenedMobile] = useState(false);
     const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
     const [selectedCategory, setSelectedCategory] = useState<Category | null>(
         categories[0] ?? null
@@ -200,14 +201,30 @@ export default function NavbarClient({ categories = [] }: NavbarClientProps) {
                                     <Link
                                         href="/contact-us"
                                         onClick={() => setActiveMenu(null)}
-                                        className={buttonClass('primary', 'md', 'font-montserrat')}
+                                        className={buttonClass('primary', 'sm', 'font-montserrat')}
                                     >
                                         Contact Us
+                                    </Link>
+                                    <Link
+                                        href="https://learn.nivlearn.com/"
+                                        target='_blank'
+                                        onClick={() => setActiveMenu(null)}
+                                        className={buttonClass('outline', 'sm', 'font-montserrat')}
+                                    >
+                                        Login / Register
                                     </Link>
                                 </div>
 
                                 {/* Mobile Icons: Search Icon + Hamburger Menu */}
                                 <div className="flex lg:hidden items-center gap-1">
+                                    <Link
+                                        href="https://learn.nivlearn.com/"
+                                        target='_blank'
+                                        onClick={() => setActiveMenu(null)}
+                                        className={buttonClass('outline', 'sm', 'font-montserrat')}
+                                    >
+                                        Login / Register
+                                    </Link>
                                     <button
                                         type="button"
                                         onClick={() => {
@@ -222,12 +239,16 @@ export default function NavbarClient({ categories = [] }: NavbarClientProps) {
 
                                     <button
                                         type="button"
-                                        onClick={() => setIsMobileOpen(true)}
+                                        onClick={() => {
+                                            setHasOpenedMobile(true);
+                                            setIsMobileOpen(true);
+                                        }}
                                         aria-label="Open menu"
-                                        className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-prime-dark hover:bg-sec-prime active:scale-95 transition-all touch-manipulation cursor-pointer"
+                                        className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-prime-dark hover:bg-sec-prime active:scale-95 transition-transform touch-manipulation cursor-pointer"
                                     >
                                         <Menu size={22} />
                                     </button>
+
                                 </div>
                             </>
                         )}
@@ -258,12 +279,14 @@ export default function NavbarClient({ categories = [] }: NavbarClientProps) {
                 )}
             </nav>
 
-            {/* Mobile Drawer Navigation (Smooth slide-in & full courses list) */}
-            <MobileMenu
-                isOpen={isMobileOpen}
-                onClose={() => setIsMobileOpen(false)}
-                categories={categories}
-            />
+            {/* Mobile Drawer Navigation (Mounted on first open for zero initial hydration/GPU overhead) */}
+            {hasOpenedMobile && (
+                <MobileMenu
+                    isOpen={isMobileOpen}
+                    onClose={() => setIsMobileOpen(false)}
+                    categories={categories}
+                />
+            )}
         </>
     );
 }

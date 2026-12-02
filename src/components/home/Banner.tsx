@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -92,9 +92,6 @@ export default function Banner() {
     const [isChanging, setIsChanging] = useState(false);
     const { openModal } = useLeadModal();
 
-    const scrollRef = useRef<HTMLDivElement>(null);
-    const animationRef = useRef<number | null>(null);
-
     function triggerForm() {
         openModal({
             formTitle: 'Enterprise Team Training',
@@ -126,41 +123,13 @@ export default function Banner() {
         return () => clearInterval(interval);
     }, []);
 
-    // Smooth ticker for hiring partner logos
-    useEffect(() => {
-        const scrollContainer = scrollRef.current;
-        if (!scrollContainer || logos.length === 0) return;
-
-        const scrollWidth = scrollContainer.scrollWidth / 2;
-        let scrollLeft = 0;
-
-        const autoScroll = () => {
-            if (scrollContainer) {
-                scrollLeft += 0.8;
-                if (scrollLeft >= scrollWidth) {
-                    scrollLeft = 0;
-                }
-                scrollContainer.scrollLeft = scrollLeft;
-            }
-            animationRef.current = requestAnimationFrame(autoScroll);
-        };
-
-        animationRef.current = requestAnimationFrame(autoScroll);
-
-        return () => {
-            if (animationRef.current) {
-                cancelAnimationFrame(animationRef.current);
-            }
-        };
-    }, []);
-
     const activeCard = cards[activeIndex];
 
     return (
         <section className="relative overflow-hidden w-full bg-gradient-to-b from-[#071b30] via-prime-dark to-[#051628] text-white">
-            {/* Ambient Background Glows */}
-            <div className="absolute top-0 left-1/4 -translate-x-1/2 w-[500px] h-[400px] bg-prime/20 rounded-full blur-[120px] pointer-events-none" />
-            <div className="absolute top-1/3 right-0 w-[450px] h-[350px] bg-prime-yellow/10 rounded-full blur-[140px] pointer-events-none" />
+            {/* Ambient Background Glows (radial gradients on mobile, blur on desktop to avoid mobile GPU lag) */}
+            <div className="hidden md:block absolute top-0 left-1/4 -translate-x-1/2 w-[500px] h-[400px] bg-prime/20 rounded-full blur-[120px] pointer-events-none" />
+            <div className="hidden md:block absolute top-1/3 right-0 w-[450px] h-[350px] bg-prime-yellow/10 rounded-full blur-[140px] pointer-events-none" />
             <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
 
             {/* Subtle Grid Backdrop Overlay */}
@@ -364,12 +333,9 @@ export default function Banner() {
                             </span>
                         </div>
 
-                        {/* Infinite Smooth Scrolling Partner Logos */}
-                        <div
-                            ref={scrollRef}
-                            className="flex-1 overflow-hidden whitespace-nowrap py-1 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] w-full"
-                        >
-                            <div className="inline-flex items-center gap-x-12 shrink-0">
+                        {/* Infinite Smooth Scrolling Partner Logos (GPU-composited CSS marquee) */}
+                        <div className="flex-1 overflow-hidden whitespace-nowrap py-1 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] w-full">
+                            <div className="animate-marquee flex items-center gap-x-12 shrink-0">
                                 {logos.concat(logos).map((logo, index) => (
                                     <div
                                         key={index}
